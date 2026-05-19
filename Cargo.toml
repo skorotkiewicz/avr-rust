@@ -1,0 +1,38 @@
+[package]
+name = "my-avr-project"
+version = "0.1.0"
+authors = ["Sebastian Korotkiewicz <skorotkiewicz@gmail.com>"]
+edition = "2021"
+license = "MIT OR Apache-2.0"
+
+[[bin]]
+name = "my-avr-project"
+test = false
+bench = false
+
+[dependencies]
+panic-halt = "1.0.0"
+ufmt = "0.2.0"
+nb = "1.1.0"
+avr-hal-generic = { path = "crates/avr-hal/avr-hal-generic" }
+atmega-hal = { path = "crates/avr-hal/mcu/atmega-hal" }
+arduino-hal = { path = "crates/avr-hal/arduino-hal", features = ["nano168"] }
+embedded-hal = "1.0"
+
+# [dependencies.arduino-hal]
+# git = "https://github.com/rahix/avr-hal"
+# # rev = "e5c8f37fe48419956e722490a82b9ca9b9fc61a2"
+# features = ["nano168"]
+
+# Configure the build for minimal size - AVRs have very little program memory
+[profile.dev]
+panic = "abort"
+lto = true
+opt-level = "s"
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+debug = false # true
+lto = true
+opt-level = "s"
